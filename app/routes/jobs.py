@@ -39,7 +39,7 @@ def all_jobs():
 
 @Job_router.get("/{job_id}")
 
-def job_by_id(id:str):
+def job_by_id(id:int):
     
     try:
         for idd in jobs_seed:
@@ -51,3 +51,6 @@ def job_by_id(id:str):
     except Exception:
         raise HTTPException(status_code=500,detail="Internal Server Error")
     
+
+
+

@@ -23,4 +23,32 @@ async def create_user(user_info:UserCreate):
         "industry": new_user["industry"],
         "keywords":new_user["keywords"]
     }
+# all users 
 
+@user_router.get("/")
+
+async def all_user():
+    try:
+        return await users_seed
+    
+    except Exception:
+        raise HTTPException(status_code=404,detail="Users Not found")
+    
+@user_router.get("/{user_id}")
+async def user_id(id:int):
+
+    try:
+        for user_id in users_seed:
+
+            if user_id["id"] == id:
+                return user_id
+            
+    except Exception:
+        raise HTTPException(status_code=404,detail="user not found ")
+    except Exception:
+        raise HTTPException(status_code=500, detail="Internal server error")
+    
+
+@user_router.get("/{user_id}/recommendation")
+
+def job_recommendation(id:int):
