@@ -1,8 +1,10 @@
 from fastapi import FastAPI
-from app.routes import health, jobs, users
-
+from app.routes.jobs import Job_router
+from app.routes.users import user_router
+from app.routes.health import router
 app = FastAPI(title="Job Recommendation API")
 
-app.include_router(health.router)
-app.include_router(jobs.router, prefix="/jobs")
-app.include_router(users.router, prefix="/users")
+
+app.include_router(Job_router)
+app.include_router(user_router)
+app.include_router(router)
